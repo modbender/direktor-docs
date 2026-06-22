@@ -1,0 +1,31 @@
+---
+title: Direktor
+description: Control the Unreal Engine editor with AI assistants like Claude, Cursor, and Windsurf. Direktor exposes the editor over the Model Context Protocol so you can build scenes, Blueprints, materials, and more from natural language.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+Direktor is an in-process Unreal Engine editor plugin that exposes the running editor to any MCP-compatible AI client. Ask Claude, Cursor, or Windsurf to compose a scene, set up a Blueprint, import assets, or refactor a level, and watch it happen in your editor in real time.
+
+There's no sidecar, no relay process, and no token to copy. You enable the plugin, paste one config snippet into your AI client, and you're connected. The editor stays the source of truth, and every change the AI makes is a normal editor action you can undo.
+
+<CardGrid>
+  <Card title="What is it?" icon="open-book">
+    Why Direktor exists and what it does for you. [Read the overview](./what-is)
+  </Card>
+  <Card title="Installation" icon="download">
+    Install from Fab, enable the plugin, and check the requirements. [Install Direktor](./installation)
+  </Card>
+  <Card title="Quick Setup" icon="rocket">
+    Connect Claude, Cursor, or Windsurf in a couple of minutes. [Get connected](./quick-setup)
+  </Card>
+  <Card title="Tool Reference" icon="setting">
+    The 50 tools and the reflection catalog that reaches the rest of Unreal. [Browse the tools](./tools)
+  </Card>
+  <Card title="Security" icon="approve-check">
+    Loopback-only binding, Origin validation, and the opt-in Python switch. [Read the model](./security)
+  </Card>
+  <Card title="Troubleshooting" icon="error">
+    Fixes for the connection and setup issues people hit first. [Solve a problem](./troubleshooting)
+  </Card>
+</CardGrid>

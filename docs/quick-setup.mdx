@@ -1,0 +1,112 @@
+---
+sidebar:
+  order: 3
+title: Quick Setup
+description: Connect Claude, Cursor, or Windsurf to a running Unreal Editor in a couple of minutes.
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Direktor connects through a small npm bridge, `unreal-direktor-mcp`, that runs with `npx`. It works on every MCP client, including the ones that don't speak Streamable HTTP directly, and it caches the tool list so your AI session survives editor restarts.
+
+<Steps>
+
+1. Make sure the **Direktor** plugin is enabled and the editor is running (see [Installation](./installation)). The setup panel under **Window → Direktor** shows the server listening on port `13579`.
+
+2. Add the config below to your AI client.
+
+3. Restart or reload your client so it picks up the new MCP server, then ask it to do something in the editor — for example, *"spawn a cube at the origin."*
+
+</Steps>
+
+## Client configuration
+
+Every client uses the same bridge command. Pick your client below.
+
+<Tabs>
+  <TabItem label="Claude Desktop">
+    Open **Settings → Developer → Edit Config** to find `claude_desktop_config.json`, then add:
+
+    ```json
+    {
+      "mcpServers": {
+        "direktor": {
+          "command": "npx",
+          "args": ["-y", "unreal-direktor-mcp"]
+        }
+      }
+    }
+    ```
+
+    Restart Claude Desktop. Direktor's tools appear under the MCP tools menu.
+  </TabItem>
+  <TabItem label="Claude Code">
+    From your project directory, register the bridge in one command:
+
+    ```bash
+    claude mcp add direktor -- npx -y unreal-direktor-mcp
+    ```
+
+    Run `claude mcp list` to confirm it's registered.
+  </TabItem>
+  <TabItem label="Cursor">
+    Create or edit `.cursor/mcp.json` in your project (or the global `~/.cursor/mcp.json`):
+
+    ```json
+    {
+      "mcpServers": {
+        "direktor": {
+          "command": "npx",
+          "args": ["-y", "unreal-direktor-mcp"]
+        }
+      }
+    }
+    ```
+
+    Cursor picks it up from **Settings → MCP**.
+  </TabItem>
+  <TabItem label="Windsurf">
+    Edit `~/.codeium/windsurf/mcp_config.json`:
+
+    ```json
+    {
+      "mcpServers": {
+        "direktor": {
+          "command": "npx",
+          "args": ["-y", "unreal-direktor-mcp"]
+        }
+      }
+    }
+    ```
+
+    Then reload the server list from Windsurf's MCP settings.
+  </TabItem>
+</Tabs>
+
+:::tip
+The setup panel under **Window → Direktor** has a copy button for this exact snippet, so you don't have to type it by hand.
+:::
+
+## Connecting without the bridge
+
+If your client supports a direct Streamable HTTP MCP endpoint, you can skip the npm package entirely and point it at the loopback URL:
+
+```
+http://127.0.0.1:13579/mcp
+```
+
+The bridge is still the recommended path because it works on every client and keeps a cached tool list so the client can start and list tools even before the editor is up.
+
+## Bridge configuration
+
+The bridge reads a few optional environment variables if you've changed Direktor's defaults:
+
+| Env var | Default | Purpose |
+|---|---|---|
+| `DIREKTOR_URL` | `http://127.0.0.1:13579/mcp` | Full MCP endpoint of the running editor |
+| `DIREKTOR_PORT` | `13579` | Port only, used when `DIREKTOR_URL` is unset |
+| `DIREKTOR_CACHE` | next to the script | Relocate the tool-list cache if the install dir is read-only |
+
+:::note
+If a tool call returns *"Unreal Editor is not running,"* start the editor (with Direktor enabled) and retry. You don't need to restart your AI client — the bridge reconnects on its own and refreshes the tool list.
+:::
