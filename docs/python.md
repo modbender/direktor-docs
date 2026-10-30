@@ -13,9 +13,9 @@ Most of what you'll want to do has a dedicated tool. For the rest, Direktor offe
 
 Because it can do anything you could do in a Python script — including modifying or deleting assets — it is **disabled by default**. Enable it under:
 
-**Project Settings → Plugins → Direktor → Enable Python Tools**
+**Project Settings → Plugins → Direktor → Tool Permissions → Enable Python Tools**
 
-Once enabled, your AI client sees the `run_python` tool and can run code. When the code matches something a first-class tool does better, the result includes an `agent_hint` nudging the assistant toward that tool.
+While the setting is off, `run_python` still appears in your client's tool list, but its description starts with "DISABLED in this project" and calls are refused. Once enabled, the assistant can run code. When the code matches something a first-class tool does better, the result includes an `agent_hint` nudging the assistant toward that tool. Changing the setting tells connected clients to refresh their tool list.
 
 :::caution
 Treat an editor session with Python tools enabled like running an unreviewed script. Keep the project under version control, and turn the setting back off when you're done if you'd rather not leave it on.
@@ -27,9 +27,21 @@ Some console operations can crash the editor through native code paths that Pyth
 
 ## run_console_command
 
-`run_console_command` passes a command straight to the Unreal console — the same commands you'd type into the editor's console window (`stat fps`, `r.ScreenPercentage`, show flags, and so on).
+`run_console_command` passes a command straight to the Unreal console: the same commands you'd type into the editor's console window (`stat fps`, `r.ScreenPercentage`, show flags, and so on).
 
-This tool is enabled by default. Unreal blocks genuinely destructive console commands in the editor context, so it's a low-risk way to toggle overlays, stat readouts, and rendering switches.
+This tool is enabled by default. Unreal blocks genuinely destructive console commands in the editor context, so it's a low-risk way to toggle overlays, stat readouts, and rendering switches. You can turn it off under **Project Settings → Plugins → Direktor → Tool Permissions → Enable Console Tools**.
+
+The `target` parameter picks where a command runs:
+
+- `auto` (the default): the Play In Editor session while one is running, otherwise the editor. During a play session this includes editor commands, so pass `editor` for a command meant for the editor level.
+- `editor`: the editor world.
+- `pie`: the play session. Refused when none is running.
+
+The first line of the reply names the target and world the command ran in. During a play session, `MAP`, `BUILDLIGHTING`, `BUILDPATHS` and `BUILDMATERIALTEXTURESTREAMINGDATA` are refused; stop the session first.
+
+To close the editor, use `quit_editor`. Plain `quit` and `exit` are rejected in the editor and only end a play session.
+
+While Python tools are off, console commands that would reach Python, such as `py`, `ServerExec` or `SendToConsole`, are refused on every target.
 
 ## When to reach for each
 

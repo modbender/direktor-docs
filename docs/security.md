@@ -19,11 +19,11 @@ Direktor validates the `Origin` header on incoming requests and rejects cross-or
 
 The `run_python` tool executes arbitrary Python inside your editor's process. Because that is as powerful as anything you could script yourself, it is **disabled by default**. You opt in explicitly under **Project Settings → Plugins → Direktor → Enable Python Tools**. See [Python & Console Tools](./python) for details.
 
-Console commands are enabled by default, but Unreal itself blocks the destructive ones in the editor context.
+Console commands are enabled by default, but Unreal itself blocks the destructive ones in the editor context. While Python tools are off, Direktor also refuses console commands and `capability` calls that are known routes into Python, such as `py`, `ServerExec` and `SendToConsole`. That list covers the routes Direktor knows about. It is defence in depth, not a sandbox.
 
 ## Recommendations
 
-- Keep your project under version control. The AI's edits are mostly undoable, but asset creation, saves, and Python side effects are not transactional.
+- Keep your project under version control. The AI's edits are mostly undoable, but `asset` tool calls, level loads and saves, and Python side effects are not.
 - Only enable Python tools when you need them, and treat a session with Python enabled like running a script you didn't fully read.
 
 :::caution

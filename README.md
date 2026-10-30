@@ -15,12 +15,13 @@ docs/
 ├── what-is.md           Overview
 ├── installation.mdx     Install from Fab + requirements
 ├── quick-setup.mdx      Connect an AI client
-├── tools.md             The 50-tool surface
+├── tools.md             The 50 editor tools plus the bridge's editor_recover
 ├── capability-catalog.md  Reaching the rest of Unreal by reflection
 ├── security.md          Local security model
 ├── python.md            run_python and console tools
 ├── troubleshooting.md   Common issues
-└── faq.md               Frequently asked questions
+├── faq.md               Frequently asked questions
+└── changelog.md         Release notes, starting with 0.3.0
 ```
 
 ## Editing

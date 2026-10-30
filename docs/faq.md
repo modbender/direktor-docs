@@ -13,7 +13,7 @@ You bring your own AI client. Free tiers of some clients work for many tasks; he
 
 ## Can the AI break my project?
 
-`run_python` is disabled by default. When you opt in, the AI executes Python in your editor's process, so anything you can do in Python it can do too — keep your project under version control. Console commands are enabled by default, but Unreal blocks the destructive ones in the editor context. Most other tool calls are recorded as a single undo step you can revert.
+`run_python` is disabled by default. When you opt in, the AI executes Python in your editor's process, so anything you can do in Python it can do too. Keep your project under version control. Console commands are enabled by default, but Unreal blocks the destructive ones in the editor context. Most scene and Blueprint edits are recorded as a single undo step you can revert. `asset` tool calls and level loads and saves are not, and `asset(delete)` checks the files on disk and refuses unsafe deletes.
 
 ## Does it work offline?
 
@@ -21,7 +21,7 @@ Direktor runs entirely in-process and never makes outbound calls. Your AI client
 
 ## Will it slow down my editor?
 
-No. Direktor is idle when no client is connected. Tool calls run on the game thread one at a time, and the reflection catalog builds once at startup (cached after the first run) with a small memory footprint.
+No. Direktor is idle when no client is connected. Tool calls run on the game thread one at a time, and the reflection catalog builds once each time the editor starts, with a small memory footprint.
 
 ## Does it support multiplayer or runtime?
 
@@ -38,3 +38,7 @@ No. The copy you install from Fab is precompiled per engine version, so Direktor
 ## Which AI clients work?
 
 Any MCP-compatible client. The bridge (`unreal-direktor-mcp`) works everywhere; clients that speak Streamable HTTP directly can connect to `http://127.0.0.1:13579/mcp` without it. See [Quick Setup](./quick-setup) for per-client configuration.
+
+## Can I run several editors at once?
+
+Yes. Each editor listens on its own port. When `13579` is taken, Direktor picks the next free port. A bridge bound to a project sends calls only to that project's editor. See [Several editors on one machine](./troubleshooting#several-editors-on-one-machine).

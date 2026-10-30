@@ -10,9 +10,9 @@ import { Steps } from '@astrojs/starlight/components';
 ## Requirements
 
 - **Unreal Engine 5.0 or newer** (supported through 5.8).
-- **An MCP-compatible AI client** — Claude Desktop, Claude Code, Cursor, Windsurf, or any other.
-- **Node.js 18 or newer** — runs the `npx` bridge most clients use to connect. Clients that speak Streamable HTTP natively can skip it.
-- **Windows.** Version 0.1 ships Windows binaries only.
+- **An MCP-compatible AI client**, such as Claude Desktop, Claude Code, Cursor or Windsurf.
+- **Node.js 18 or newer** to run the `npx` bridge most clients use to connect. Clients that speak Streamable HTTP natively can skip it.
+- **Windows.** Direktor runs in the Windows editor only.
 
 Direktor works in any project, including Blueprint-only ones. The copy you install from Fab is precompiled per engine version, so there's no C++ project requirement.
 
@@ -29,11 +29,11 @@ Direktor works in any project, including Blueprint-only ones. The copy you insta
 </Steps>
 
 :::note[Engine plugins Direktor turns on]
-Enabling Direktor also enables a few stock engine plugins that ship with Unreal Engine, so there's nothing extra to download: **PythonScriptPlugin**, **EditorScriptingUtilities**, **WebBrowserWidget**, **GeometryScripting**, **Niagara**, and **EnhancedInput**. They back the Python escape hatch, the in-editor setup panel, and the geometry, Niagara, and input tools.
+Enabling Direktor also enables a few stock engine plugins that ship with Unreal Engine, so there's nothing extra to download: **PythonScriptPlugin**, **EditorScriptingUtilities**, **GeometryScripting**, **Niagara**, and **EnhancedInput**. They back the Python escape hatch and the geometry, Niagara, and input tools.
 :::
 
 ## Verify it loaded
 
-After the restart, open **Window → Direktor** to bring up the setup panel. If the panel shows the server listening on port `13579`, Direktor is running and ready to connect. Head to [Quick Setup](./quick-setup) to point your AI client at it.
+After the restart, open **Window → Direktor** to bring up the setup panel. If the panel shows the server listening, Direktor is running and ready to connect. The port is `13579` unless another editor on the machine already holds it; then Direktor uses the next free port and an editor notification says so. Head to [Quick Setup](./quick-setup) to point your AI client at it.
 
 If you don't see the menu entry, confirm the plugin is enabled under **Edit → Plugins** and that you restarted the editor. The [Troubleshooting](./troubleshooting) page covers the rest.

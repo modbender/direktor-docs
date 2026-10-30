@@ -12,7 +12,7 @@ Out of the box, Unreal Engine has no way for an AI assistant to connect to it an
 Direktor turns editor operations into MCP tools your AI client can call:
 
 - **Scene & level building** — spawn, transform, duplicate, and delete actors; read and write properties; control the camera and take screenshots.
-- **Blueprint authoring** — create Blueprint classes, add variables and function graphs, wire nodes, compile, and reparent.
+- **Blueprint authoring**: create Blueprint classes, create and implement interfaces, add variables (including replication), functions, events and dispatchers, wire and edit nodes, edit timelines and class defaults, compile, and reparent.
 - **UMG widgets** — build widget trees, set properties, and author animations, property bindings, and event handlers.
 - **Gameplay & world** — GAS, Behavior Trees, AI assets, geometry blockout, landscape, foliage, splines, volumes, and Niagara.
 - **Materials & textures** — author material graphs and generate textures procedurally.
@@ -27,9 +27,9 @@ Direktor is **not** an AI or an LLM, and it does not include or provide one. It'
 It is also **editor-only**. Direktor adds no runtime or gameplay features and does not run in a packaged or shipped game.
 
 :::note
-The AI's edits are normal editor actions. Most mutating calls are recorded as a single undo step, so you can revert anything the assistant did with Ctrl+Z or the `editor` tool. Asset creation, saves, and arbitrary Python are the exceptions and are not transactional — keep your project under version control.
+The AI's edits are normal editor actions. Most mutating calls are recorded as a single undo step, so you can revert them with Ctrl+Z or the `editor` tool. `asset` tool calls, level loads and saves, and arbitrary Python are the exceptions and can't be undone, so keep your project under version control.
 :::
 
 ## How it connects
 
-Direktor runs in-process inside the editor and listens on loopback only (`http://127.0.0.1:13579/mcp`), speaking JSON-RPC 2.0 over Streamable HTTP per the MCP spec. Most clients connect through a small npm bridge that works everywhere; clients that speak Streamable HTTP directly can point straight at the URL. The [Quick Setup](./quick-setup) covers both.
+Direktor runs in-process inside the editor and listens on loopback only (`http://127.0.0.1:13579/mcp`, or the next free port when another editor already holds 13579), speaking JSON-RPC 2.0 over Streamable HTTP per the MCP spec. Most clients connect through a small npm bridge that works everywhere; clients that speak Streamable HTTP directly can point straight at the URL. The [Quick Setup](./quick-setup) covers both.

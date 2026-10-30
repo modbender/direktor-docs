@@ -11,7 +11,7 @@ Direktor connects through a small npm bridge, `unreal-direktor-mcp`, that runs w
 
 <Steps>
 
-1. Make sure the **Direktor** plugin is enabled and the editor is running (see [Installation](./installation)). The setup panel under **Window → Direktor** shows the server listening on port `13579`.
+1. Make sure the **Direktor** plugin is enabled and the editor is running (see [Installation](./installation)). The setup panel under **Window → Direktor** shows the server listening and its port, which is `13579` unless another editor already held it.
 
 2. Add the config below to your AI client.
 
@@ -84,7 +84,7 @@ Every client uses the same bridge command. Pick your client below.
 </Tabs>
 
 :::tip
-The setup panel under **Window → Direktor** has a copy button for this exact snippet, so you don't have to type it by hand.
+The setup panel under **Window → Direktor** has a copy button for each client's snippet, so you don't have to type it by hand. Its snippets use the port set in Project Settings, and the project-scoped ones (the `claude mcp add` and `gemini mcp add` commands, a project's `.cursor/mcp.json`, VS Code's `.vscode/mcp.json`) also name this project.
 :::
 
 ## Connecting without the bridge
@@ -95,18 +95,24 @@ If your client supports a direct Streamable HTTP MCP endpoint, you can skip the 
 http://127.0.0.1:13579/mcp
 ```
 
-The bridge is still the recommended path because it works on every client and keeps a cached tool list so the client can start and list tools even before the editor is up.
+The bridge is still the recommended path because it works on every client and keeps a cached tool list so the client can start and list tools even before the editor is up. It also finds your project's editor when that editor is not on `13579`: if another editor already holds the port, Direktor picks the next free one, and the setup panel shows which. A direct URL has to be updated by hand in that case.
+
+## Working with several editors
+
+A bridge bound to a project only sends calls to that project's editor. It takes the project from `--project <value>`, then the `DIREKTOR_PROJECT` environment variable, then the first `.uproject` found walking up from its working directory. The value can be a `.uproject` path, a folder holding one, or the project name. Clients that start the bridge in your project folder bind automatically. For a global config such as Claude Desktop's, add `"env": { "DIREKTOR_PROJECT": "MyProject" }` to the `direktor` entry. [Troubleshooting](./troubleshooting#several-editors-on-one-machine) has the details.
 
 ## Bridge configuration
 
-The bridge reads a few optional environment variables if you've changed Direktor's defaults:
+The bridge reads a few optional environment variables:
 
 | Env var | Default | Purpose |
 |---|---|---|
-| `DIREKTOR_URL` | `http://127.0.0.1:13579/mcp` | Full MCP endpoint of the running editor |
-| `DIREKTOR_PORT` | `13579` | Port only, used when `DIREKTOR_URL` is unset |
+| `DIREKTOR_PROJECT` | none | The project this session works on: a `.uproject` path, a folder holding one, or a project name. The `--project <value>` argument does the same and wins over it |
+| `DIREKTOR_URL` | `http://127.0.0.1:13579/mcp` | Full MCP endpoint of the running editor. The project check still applies |
+| `DIREKTOR_PORT` | `13579` | Port only, used when `DIREKTOR_URL` is unset. For a bridge bound to a project it is only the fallback; the bridge finds the project's editor on whatever port it uses |
+| `DIREKTOR_CALL_MS` | `30000` | How long a tool call waits for the editor, in milliseconds, at most `300000`. `run_python` and known slow actions always wait 300000 |
 | `DIREKTOR_CACHE` | next to the script | Relocate the tool-list cache if the install dir is read-only |
 
 :::note
-If a tool call returns *"Unreal Editor is not running,"* start the editor (with Direktor enabled) and retry. You don't need to restart your AI client — the bridge reconnects on its own and refreshes the tool list.
+If a tool call returns *"Unreal Editor is not running,"* start the editor (with Direktor enabled) and retry. You don't need to restart your AI client. The bridge reconnects on its own and refreshes the tool list.
 :::
