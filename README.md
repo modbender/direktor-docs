@@ -15,7 +15,7 @@ docs/
 ├── what-is.md           Overview
 ├── installation.mdx     Install from Fab + requirements
 ├── quick-setup.mdx      Connect an AI client
-├── tools.md             The 50 editor tools plus the bridge's editor_recover
+├── tools.md             The 52 editor tools plus the bridge's editor_recover and project_build
 ├── capability-catalog.md  Reaching the rest of Unreal by reflection
 ├── security.md          Local security model
 ├── python.md            run_python and console tools

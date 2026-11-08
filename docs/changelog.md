@@ -2,14 +2,121 @@
 sidebar:
   order: 10
 title: Changelog
-description: What changed in each Direktor release, starting with 0.3.0.
+description: What changed in each Direktor release, starting with 0.3.0. Direktor 1.0.0 is out of beta.
 ---
+
+## 1.0.0
+
+Released as plugin 1.0.0 and `unreal-direktor-mcp` bridge 1.0.0. It supports Unreal Engine 5.0 to 5.8 in the Windows editor.
+
+Direktor is out of beta. From 1.0, a removed or renamed response field or a changed error code waits for a 2.0.
+
+If an agent prompt or script depends on how 0.3.0 answered, read [Changed behaviour](#changed-behaviour) first.
+
+### Highlights
+
+- `landscape` can create a landscape, sculpt it, paint a layer and sample heights and weights. Each edit is one undo step and reads back what landed.
+- Through the bridge, `editor(dialogs)` describes the open modal dialog and `editor(respond_dialog)` presses a named button. Destructive buttons need `allow_destructive`.
+- `flow` gains `$ref`, `for_each`, `keep` and a summary result, and checks the whole flow before it runs anything. `run_python` can call tools with `import direktor`.
+- `review(map_check)` finds static meshes that float, sink or sit buried in another mesh. Calls that move or spawn actors name the ones they left misplaced.
+- `capability` and `actor` reads can target the play world, and Python tools read the play world instead of answering "not found".
+- A user-only `DeniedTools` list hides a tool, or one action of it, from agents and refuses calls to it.
+- The `docs` tool serves every shipped and project skill as `skill/<name>`, and the connect-time instructions list them.
+- The bridge's new `project_build` compiles the bound project's C++ with the editor closed and returns compiler errors with file and line.
+
+### New
+
+#### Tools
+
+- `landscape`: `create`, `sculpt`, `paint` and `sample`. Writes name unloaded World Partition cells. Before UE 5.5, `create` refuses a layer the material does not name with `LAYER_NOT_IN_MATERIAL`.
+- `gameplay_tags` (new): list, add, rename with a redirect, remove and `find_referencers`. A remove is refused while assets reference the tag unless you pass `force`.
+- `movie_render` (new, needs the Movie Render Queue plugin): queues, starts, watches and cancels Movie Render Queue jobs. While a render runs, play, sequencer writes and map, travel and quit console commands refuse with `RENDER_RUNNING`.
+- `sequencer`: tracks, sections, keys on any channel and camera cuts. Keys now go through each section's channel proxy; the old Python tool wrote pitch into roll.
+- `datatable`: `get_row`, `add_row`, `update_row`, `remove_row` and `rename_row`, one undo step each and read back.
+
+#### Existing tools
+
+- `asset`: `reimport`, `source_control` (`status`, `check_out`, `add`, `revert`; it never logs in), native `rename` and `move` with readback, `get_properties`, `get_metadata` over several `paths`, and `create` through the New Asset factory.
+- `blueprint`: animation state machine reads and edits (`get_state_machines`, `edit_state_machine`), and instanced object slots in `set_defaults` and `asset(set_property)`.
+- `widget`: slot layout and tree edits (`get_slot`, `set_slot`, `move_widget`, `wrap_widget`, `unwrap_widget`, `replace_widget`), `preview`, `create` with `parent_class`, and a `properties` batch in `set_property`.
+- `niagara` (5.3+): stack editing for module inputs, user parameters and renderers, and removing or toggling modules and emitters.
+- `pcg` (5.4+): `edit_graph` on an existing graph, and a `generate` that can wait.
+- `material`: `author_graph` also authors Material Functions, `read_graph` reads functions and collections, and `set_collection` edits Material Parameter Collections.
+- `input` (5.1+): `get_action`, `set_action`, and list, add, set and remove for triggers and modifiers.
+- `animation`: montage sections and slots, and blend space samples and axes, are native.
+- `level`: `get_world_settings`, `set_world_settings` and `save_as`.
+- `mesh` and `texture`: `mesh(info)` adds bones, sockets and a Nanite gate, and `texture` gains `info`.
+- `review`: `nav_check` answers navmesh path and reachability queries.
+- `build`: `live_coding` and `run_tests`, with compiler diagnostics and per-test results.
+- `settings(set_plugin)` enables or disables plugins. It refuses plugins that open a network listener or run Python.
+- `viewport(screenshot)` takes `camera`, `camera_actor`, `isolate`, `asset` and `asset_editor` without moving the level viewport, and can draw annotations.
+- `editor(undo)` reverts only Direktor's own steps unless you pass `include_others`.
+- Actor, component and asset properties can be read and written by path through struct fields and array elements.
+- `capability(describe_class)` pages a class's editable properties, `docs(read)` reads long docs by section, and `log(read)` filters by `severity` and a literal `pattern`.
+- Project tool packs load from `<Project>/Direktor/Tools` and skills from `<Project>/Direktor/Skills`.
+
+### Changed behaviour
+
+These changes can break a prompt or script written against 0.3.0.
+
+#### Breaking responses
+
+- `widget(set_property)` responses no longer include `property`. Read `written`.
+- `settings(set)` responses no longer include `property`, `value` or `redacted`. Read `written`.
+
+#### Refusals that used to run
+
+- `editor(undo)` refuses a step Direktor did not record with `NOT_DIREKTOR_TRANSACTION`. Pass `include_others` to undo it. In 0.3.0 it could undo a user's edit made since your call.
+- `asset` `rename` and `move` now save the asset and its referencers, and refuse an open map (`MAP_OPEN`) or a World Partition map (`WORLD_PARTITION_MAP`).
+- `add_state_machine` refuses a `rule` value other than the documented ones. It used to build an always rule.
+- The console refuses `MAP LOAD`, `IMPORTADD`, `REBUILD`, `BRUSH LOAD`, `BUILDPATHS` and `BUILDLIGHTING` inside an open transaction (`TRANSACTION_ACTIVE`), a command that would unload Direktor (`SELF_UNLOAD`), and `RebuildVolumes` during play.
+- Ambiguous actor references are refused.
+- `widget` `add_widget`, `wrap_widget` and `replace_widget` apply the designer's rename rule. A name the parent binds to an incompatible class is refused with `BIND_WIDGET_WRONG_CLASS`.
+- `merge` refuses a string or bool in `wait_seconds` with `INVALID_ARGS`.
+- `asset_editor` and `niagara(add_module)` refuse an unmounted path before loading it.
+- `redirectors(fixup)` loads and resaves referencers itself, so the engine's modal report no longer opens. References are never nulled.
+- A selection-driven Python write during Play In Editor refuses with `PIE_RUNNING` before changing anything.
+
+#### Tool list and permissions
+
+- A shipped tool whose engine plugin is off is no longer listed. That covers `gas`, `geometry`, `skeletal_mesh`, `input`, `metasound`, `niagara`, `pcg` and `sequencer`. In 0.3.0 they were listed and failed when called.
+- `DeniedTools` hides and refuses a tool or one action (`TOOL_DENIED`), including inside `flow` and `direktor.call`.
+- Importing settings that change tool permissions pushes `tools/list_changed`, and changing a project `SKILL.md` pushes `prompts/list_changed`.
+- `capability` defaults to `search`.
+
+#### Results
+
+- `asset(list)` and `review(validate)` drop asset registry records with nothing behind them. `exists` answers `on_disk` from the disk, and a create or move back into a vacated path is no longer refused.
+- `move` answers `not_found` instead of `load_failed` for a missing source.
+- A tag rename reports `implicit_made_explicit`.
+- A native call that waited for the asset registry scan says so in a hint.
+
+#### Project settings on UE 5.0
+
+- The project's `Config/DefaultDirektor.ini` was ignored on 5.0. Direktor now reads it at startup.
+
+### Notable fixes
+
+- Blueprint deletes check instances in one pass, name each map holding stale child instances, delete an unloaded child before its parent, and wait for the asset registry scan.
+- A failed `create` through a factory is discarded and leaves no package behind.
+- `sequencer` wrote pitch keys into roll.
+- `blueprint(add_state_machine)` built an always rule for an unknown `rule`.
+- Row reads lost authored key case inside arrays below UE 5.6.
+- A Movie Render Queue render started from the queue window stayed held after a cancel. It is now released.
+
+### Bridge (unreal-direktor-mcp 1.0.0)
+
+The dialog tools need plugin 1.0.0.
+
+- `editor(dialogs)` and `editor(respond_dialog)` work through the bridge. It answers from the status file while the editor is held behind a dialog, and `editor(released_call)` returns the result of a call that waited.
+- `project_build` runs the engine's `Build.bat` for the bound project while its editor is closed. One build runs per project across bridges, and it returns compiler diagnostics with file, line and code.
+- A port change by Remote Control now stops and starts every listener in one call, and `ReloadToolPacks` pushes one frame for both the tool and prompt lists.
 
 ## 0.3.0
 
 Released 2026-10-30 as plugin 0.3.0 and `unreal-direktor-mcp` bridge 0.3.0. It supports Unreal Engine 5.0 to 5.8 in the Windows editor.
 
-If an agent prompt or script depends on how 0.2.0 answered, read [Changed behaviour](#changed-behaviour) first.
+If an agent prompt or script depends on how 0.2.0 answered, read [Changed behaviour](#changed-behaviour-1) first.
 
 ### Highlights
 

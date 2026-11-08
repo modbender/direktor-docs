@@ -39,7 +39,7 @@ If every call stops responding with no error, a modal dialog in the editor is pr
 
 Through the bridge, a call made while a dialog is open is held back rather than queued: the error says a dialog is waiting and carries `call_sent: false`, so retrying it after you close the dialog can't run it twice.
 
-On UE 5.4 and newer, fixing up redirectors opens a modal **Redirector Update Report** that blocks every call until someone closes it. So `redirectors(action="fixup")` refuses with `MODAL_DIALOG_REQUIRED` and lists the redirectors instead. If you agree to the dialog, the assistant passes `allow_report_dialog: true`, and you close the report when it appears.
+Through the bridge, the assistant can also read the open dialog with `editor(action="dialogs")` and press one of its buttons with `editor(action="respond_dialog")`. A button that could lose work needs `allow_destructive: true`, so the assistant should ask you first. A call that the dialog held back is answered early, and its result comes back once, through `respond_dialog` or `editor(action="released_call")`.
 
 ## The editor is busy, hung or crashed
 

@@ -25,6 +25,8 @@ Treat an editor session with Python tools enabled like running an unreviewed scr
 Some console operations can crash the editor through native code paths that Python cannot catch — for example, passing a null world to a console command. Prefer `run_console_command` for console commands rather than driving them through `run_python`.
 :::
 
+From Python, `import direktor` lets a script call other Direktor tools with `call`, `try_call` and `atomic()`. A `run_python` or `flow` call nested inside one is refused with `NOT_NESTABLE`. During Play In Editor, a Python write that depends on the selection is refused with `PIE_RUNNING` before it changes anything.
+
 ## run_console_command
 
 `run_console_command` passes a command straight to the Unreal console: the same commands you'd type into the editor's console window (`stat fps`, `r.ScreenPercentage`, show flags, and so on).

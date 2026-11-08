@@ -5,7 +5,7 @@ title: Capability Catalog
 description: Reach roughly 5,900 reflected Unreal APIs through Direktor's search, describe, and invoke flow.
 ---
 
-Direktor ships 50 first-class tools, but Unreal exposes far more than that. Instead of hand-coding a tool for every API — which would bloat the tool list and burn your AI client's context budget — Direktor walks Unreal's reflection registry at startup and builds a catalog of roughly 5,900 BlueprintCallable functions. You reach them through one tool, `capability`, in three steps.
+Direktor ships 52 first-class tools, but Unreal exposes far more than that. Instead of hand-coding a tool for every API, which would bloat the tool list and burn your AI client's context budget, Direktor walks Unreal's reflection registry at startup and builds a catalog of roughly 5,900 BlueprintCallable functions. You reach them through one tool, `capability`, in three steps.
 
 ## The flow
 

@@ -21,6 +21,10 @@ The `run_python` tool executes arbitrary Python inside your editor's process. Be
 
 Console commands are enabled by default, but Unreal itself blocks the destructive ones in the editor context. While Python tools are off, Direktor also refuses console commands and `capability` calls that are known routes into Python, such as `py`, `ServerExec` and `SendToConsole`. That list covers the routes Direktor knows about. It is defence in depth, not a sandbox.
 
+## Tool permissions
+
+A `DeniedTools` list in the project settings hides a tool, or one action of a tool, from AI clients and refuses calls to it, including calls made from `flow` or from Python. Only you can change it. The AI cannot edit it.
+
 ## Recommendations
 
 - Keep your project under version control. The AI's edits are mostly undoable, but `asset` tool calls, level loads and saves, and Python side effects are not.
