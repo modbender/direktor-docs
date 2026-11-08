@@ -23,7 +23,7 @@ Console commands are enabled by default, but Unreal itself blocks the destructiv
 
 ## Tool permissions
 
-A `DeniedTools` list in the project settings hides a tool, or one action of a tool, from AI clients and refuses calls to it, including calls made from `flow` or from Python. Only you can change it. The AI cannot edit it.
+A `DeniedTools` list in the project settings hides a tool, or one action of a tool, from AI clients and refuses calls to it, including calls made from `flow` or from Python. Only you can change it, not the AI.
 
 ## Recommendations
 
