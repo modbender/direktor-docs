@@ -5,7 +5,7 @@ title: Tool Reference
 description: The 52 tools Direktor exposes, the bridge's editor_recover and project_build tools, and the reflection catalog that reaches the rest of Unreal.
 ---
 
-Direktor exposes **52 tools**, and the `unreal-direktor-mcp` bridge adds two more, `editor_recover` and `project_build`. A tool whose engine plugin is off (for example `niagara`, `pcg`, `input`, `gas` or `sequencer`) is left out of the list until you enable the plugin. A `DeniedTools` list in the project settings can hide a tool, or one action of it, and refuse calls to it. Most take an `action` parameter that selects the operation, so related operations stay grouped under one tool and the tool list stays small. Anything not covered by a dedicated tool is reachable through the [capability catalog](./capability-catalog), which exposes roughly 5,900 reflected Unreal APIs.
+Direktor exposes up to **52 tools** (43 on UE 5.0, all 52 from UE 5.4), and the `unreal-direktor-mcp` bridge adds two more, `editor_recover` and `project_build`. A tool whose engine plugin is off (for example `niagara`, `pcg`, `input`, `gas` or `sequencer`) is left out of the list until you enable the plugin. A `DeniedTools` list in the project settings can hide a tool, or one action of it, and refuse calls to it. Most take an `action` parameter that selects the operation, so related operations stay grouped under one tool and the tool list stays small. Anything not covered by a dedicated tool is reachable through the [capability catalog](./capability-catalog), which exposes roughly 5,900 reflected Unreal APIs.
 
 Most mutating calls are recorded as one editor undo step, so you can revert your own changes with the `editor` tool (`undo` / `redo` / `history`) or Ctrl+Z. A call that hard-fails self-reverts. Some calls add no undo step: every `asset` action, `level` loads and saves, Blueprint compiles, preview platform changes, `viewport` view mode and show flag changes, and `run_python` side effects.
 
@@ -62,7 +62,7 @@ Most mutating calls are recorded as one editor undo step, so you can revert your
 | `ai` | `create_blackboard`, `add_blackboard_key`, `create_behavior_tree`, `create_ai_controller` |
 | `behavior_tree` | `inspect`; `author` (UE 5.3+) — build the node graph from a spec |
 | `networking` | `get` and `set` actor replication settings, `flush_dormancy` |
-| `perception` | `add_stimuli_source`, `configure_perception`, `info` |
+| `perception` | `add_stimuli_source`, `configure_perception`, `info` (UE 5.1+) |
 | `eqs` | `list`, `inspect`, `create` an EnvQuery (generator + tests) |
 | `gameplay_tags` | `list`, `add`, `rename`, `remove`, `find_referencers` |
 

@@ -110,7 +110,7 @@ The dialog tools need plugin 1.0.0.
 
 - `editor(dialogs)` and `editor(respond_dialog)` work through the bridge. It answers from the status file while the editor is held behind a dialog, and `editor(released_call)` returns the result of a call that waited.
 - `project_build` runs the engine's `Build.bat` for the bound project while its editor is closed. One build runs per project across bridges, and it returns compiler diagnostics with file, line and code.
-- A port change by Remote Control now stops and starts every listener in one call, and `ReloadToolPacks` pushes one frame for both the tool and prompt lists.
+- When Remote Control changes its port, which stops and starts every listener in one call, Direktor keeps its one listener restart for a later stop. `ReloadToolPacks` pushes one frame for both the tool and prompt lists.
 
 ## 0.3.0
 
