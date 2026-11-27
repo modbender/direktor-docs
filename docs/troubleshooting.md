@@ -26,7 +26,7 @@ When something is going on in the editor, a tool result ends with a line that st
 
 - Confirm the config snippet is in the right file for your client (see [Quick Setup](./quick-setup)) and that the JSON is valid.
 - Fully restart or reload the client so it re-reads its MCP config.
-- Make sure **Node.js 18 or newer** is installed and on your `PATH` — the bridge runs through `npx`. Test it directly with `npx -y unreal-direktor-mcp` in a terminal; it should start and wait for input.
+- Make sure **Node.js 18 or newer** is installed and on your `PATH` — the bridge runs through `npx`. Test it directly with `npx -y unreal-direktor-mcp@latest` in a terminal; it should start and wait for input.
 
 ## The Direktor menu or panel is missing
 
@@ -70,7 +70,7 @@ Global client configs, such as Claude Desktop's, don't start in a project folder
   "mcpServers": {
     "direktor": {
       "command": "npx",
-      "args": ["-y", "unreal-direktor-mcp"],
+      "args": ["-y", "unreal-direktor-mcp@latest"],
       "env": { "DIREKTOR_PROJECT": "MyProject" }
     }
   }

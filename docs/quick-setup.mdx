@@ -7,7 +7,7 @@ description: Connect Claude, Cursor, or Windsurf to a running Unreal Editor in a
 
 import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
-Direktor connects through a small npm bridge, `unreal-direktor-mcp`, that runs with `npx`. It works on every MCP client, including the ones that don't speak Streamable HTTP directly, and it caches the tool list so your AI session survives editor restarts.
+Direktor connects through a small npm bridge, `unreal-direktor-mcp`, that runs with `npx`. It works on every MCP client, including the ones that don't speak Streamable HTTP directly, and it caches the tool list so your AI session survives editor restarts. The `@latest` in each setup line makes `npx` start the newest bridge, so bridge fixes reach you without editing your config.
 
 <Steps>
 
@@ -32,7 +32,7 @@ Every client uses the same bridge command. Pick your client below.
       "mcpServers": {
         "direktor": {
           "command": "npx",
-          "args": ["-y", "unreal-direktor-mcp"]
+          "args": ["-y", "unreal-direktor-mcp@latest"]
         }
       }
     }
@@ -44,7 +44,7 @@ Every client uses the same bridge command. Pick your client below.
     From your project directory, register the bridge in one command:
 
     ```bash
-    claude mcp add direktor -- npx -y unreal-direktor-mcp
+    claude mcp add direktor -- npx -y unreal-direktor-mcp@latest
     ```
 
     Run `claude mcp list` to confirm it's registered.
@@ -57,7 +57,7 @@ Every client uses the same bridge command. Pick your client below.
       "mcpServers": {
         "direktor": {
           "command": "npx",
-          "args": ["-y", "unreal-direktor-mcp"]
+          "args": ["-y", "unreal-direktor-mcp@latest"]
         }
       }
     }
@@ -73,7 +73,7 @@ Every client uses the same bridge command. Pick your client below.
       "mcpServers": {
         "direktor": {
           "command": "npx",
-          "args": ["-y", "unreal-direktor-mcp"]
+          "args": ["-y", "unreal-direktor-mcp@latest"]
         }
       }
     }
